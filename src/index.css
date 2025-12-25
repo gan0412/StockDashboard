@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base layer customizations */
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-gray-100;
+    @apply transition-colors duration-200;
+  }
+}
+
+/* Component layer for reusable styles */
+@layer components {
+  /* Card component */
+  .card {
+    @apply bg-white dark:bg-gray-800 rounded-lg shadow-md;
+    @apply border border-gray-200 dark:border-gray-700;
+  }
+
+  /* Button variants */
+  .btn {
+    @apply px-4 py-2 rounded-lg font-medium;
+    @apply transition-all duration-200;
+    @apply focus:outline-none focus:ring-2 focus:ring-offset-2;
+    @apply disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply btn bg-primary-600 text-white;
+    @apply hover:bg-primary-700;
+    @apply focus:ring-primary-500;
+  }
+
+  .btn-secondary {
+    @apply btn bg-gray-200 text-gray-800;
+    @apply dark:bg-gray-700 dark:text-gray-200;
+    @apply hover:bg-gray-300 dark:hover:bg-gray-600;
+    @apply focus:ring-gray-400;
+  }
+
+  /* Input styles */
+  .input {
+    @apply w-full px-4 py-2 rounded-lg;
+    @apply border border-gray-300 dark:border-gray-600;
+    @apply bg-white dark:bg-gray-800;
+    @apply text-gray-900 dark:text-gray-100;
+    @apply placeholder-gray-400 dark:placeholder-gray-500;
+    @apply focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent;
+    @apply transition-all duration-200;
+  }
+
+  /* Table styles */
+  .table-header {
+    @apply px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider;
+    @apply text-gray-600 dark:text-gray-400;
+    @apply bg-gray-100 dark:bg-gray-800;
+  }
+
+  .table-cell {
+    @apply px-4 py-4 whitespace-nowrap text-sm;
+    @apply text-gray-900 dark:text-gray-100;
+  }
+
+  /* Stock change indicators */
+  .stock-gain {
+    @apply text-gain dark:text-green-400;
+    @apply bg-gain-light dark:bg-green-900/30;
+    @apply px-2 py-1 rounded-md;
+  }
+
+  .stock-loss {
+    @apply text-loss dark:text-red-400;
+    @apply bg-loss-light dark:bg-red-900/30;
+    @apply px-2 py-1 rounded-md;
+  }
+
+  .stock-neutral {
+    @apply text-gray-500 dark:text-gray-400;
+    @apply bg-gray-100 dark:bg-gray-800;
+    @apply px-2 py-1 rounded-md;
+  }
+}
+
+/* Utility layer for custom utilities */
+@layer utilities {
+  /* Loading skeleton animation */
+  .skeleton {
+    @apply animate-pulse bg-gray-200 dark:bg-gray-700 rounded;
+  }
+
+  /* Text gradient utility */
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-primary-500 to-primary-700;
+  }
+}
